@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Folders{% endblock %}
+{% block content %}
+<h2 class="text-xl font-semibold mb-4">Folders</h2>
+
+{% if folders %}
+    <ul class="space-y-2">
+        {% for folder in folders %}
+            <li>
+                <a href="{{ url_for('view_folder', folder_id=folder.id) }}"
+                   class="block bg-white p-4 rounded-xl shadow hover:shadow-lg transition text-blue-600 font-medium">
+                    {{ folder.name }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="text-gray-600 mt-4">No folders yet.</p>
+{% endif %}
+{% endblock %}

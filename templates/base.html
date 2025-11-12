@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Notes App{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex flex-col">
+    <header class="bg-white shadow mb-6">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">Notes App</h1>
+            <nav class="space-x-4">
+                <a href="{{ url_for('list_notes') }}" class="text-gray-700 hover:text-blue-600">All Notes</a>
+                <a href="{{ url_for('list_folders') }}" class="text-gray-700 hover:text-blue-600">Folders</a>
+                <a href="{{ url_for('add_note') }}" class="text-gray-700 hover:text-blue-600">Add Note</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white mt-6 shadow-inner">
+    </footer>
+</body>
+</html>
